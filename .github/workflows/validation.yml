@@ -1,0 +1,25 @@
+name: Report validation
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  check-report:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get repository files
+        uses: actions/checkout@v4
+
+      - name: Check required report sections
+        run: |
+          grep -qi "Матрица требований" REPORT.md
+          grep -qi "Чек-лист" REPORT.md
+          grep -qi "WSM" REPORT.md
+          grep -qi "Definition of Done" REPORT.md
+          echo "Все обязательные разделы найдены"
